@@ -62,7 +62,7 @@ A program which does not support APNG simply ignores all unknown chunks, what re
 
 
 
-##### APNG-builder step 1 (v0.0.1):
+#### APNG-builder step 1 (v0.0.1):
 
 This version just takes the chunks of existing PNG files to build the APNG.
 
@@ -70,7 +70,7 @@ If there is no PNG but an 'in-memory-image' (like a BufferedImage), it creates a
 
 
 
-##### APNG-builder step 2 (v0.2-SNAPSHOT):
+#### APNG-builder step 2 (v0.2-SNAPSHOT):
 
 Now this version can create the chunks/the PNG itself and therefore make use of the 'filtering' feature.
 
@@ -94,7 +94,7 @@ While playing around with the filter types, i used a folder full of various PNG 
 
 
 
-##### APNG-builder step 3 (v0.2-SNAPSHOT):
+#### APNG-builder step 3 (v0.2-SNAPSHOT):
 
 One APNG feature to further reduce the filesize is to reduce the image size if possible.
 
@@ -122,7 +122,7 @@ Now to the results in bytes. Please note, these simple images could be lossless 
 
 
 
-##### APNG-builder step 4 (v0.3-SNAPSHOT):
+#### APNG-builder step 4 (v0.3-SNAPSHOT):
 
 The second image was shrinked, but still there are a lot of pixel that do not change. These can be set to transparent. The idea is: While a series of different pixel is hard to compress, setting them to the same 'transparent pixel' should give the compressor a better chance to perform better.
 
@@ -142,7 +142,7 @@ Doing so with the example above (the orange 1/2 on blue background) will slightl
 
 
 
-##### APNG-builder step 5 (v0.3-SNAPSHOT):
+#### APNG-builder step 5 (v0.3-SNAPSHOT):
 
 If the number of colours of all images does not exeed 255, the encoder converts them to a 255-colour-palette format. Then, a pixel is an 1-byte-palette-offset instead instead of a 3-byte-RGB value.
 
@@ -151,4 +151,24 @@ The maximum palette size is 256, but again one colour is used as full transparen
 This means, if the animation uses 256 colours, the images wont be converted.
 
 In that case, the encoder should decide if truecolour with transparency or 256-colour-palette without transparency results in the smallest filesize. <u>This is not implemented yet.</u>
+
+
+
+#### APNG-builder step 6 (v0.4-SNAPSHOT):
+
+Greyscale image support.
+
+
+
+Textual data can be added to the PNG, i.e. an image description or your homepage, whatever. The text can be added uncompressed (readable when the PNG is opened in a text/hex editor) or compressed (and therefore unreadable in text/hex editor). If you don´t care, the encoder will decide,  depending on the chunk size.
+
+To get a clue: The sentence
+
+*These are the voyages of the starship enterprise. Its five year*
+
+remains uncompressed, while
+
+*These are the voyages of the starship enterprise. Its five year mission*
+
+gets compressed.
 
