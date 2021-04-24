@@ -35,92 +35,20 @@ Let´s try again with three images:
 
 PNG1:
 
-<table style="text-align: left; width: 400px;" border="1"
-cellpadding="2" cellspacing="2">
-<tbody>
-<tr>
-<td style="vertical-align: top; width: 100px;">PNG signature<br>
-</td>
-<td style="vertical-align: top; width: 100px;">IHDR<br>
-</td>
-<td style="vertical-align: top; width: 100px; background-color: rgb(153, 255, 255);">IDAT<br>
-</td>
-<td style="vertical-align: top; width: 100px;">IEND<br>
-</td>
-</tr>
-</tbody>
-</table>
+![](PNG1_IDAT.png)
 
 PNG2:
 
-<table style="text-align: left; width: 400px;" border="1"
-cellpadding="2" cellspacing="2">
-<tbody>
-<tr>
-<td style="vertical-align: top; width: 100px;">PNG signature<br>
-</td>
-<td style="vertical-align: top; width: 100px;">IHDR<br>
-</td>
-<td style="vertical-align: top; width: 100px; background-color: rgb(255,153, 255);">IDAT<br>
-</td>
-<td style="vertical-align: top; width: 100px;">IEND<br>
-</td>
-</tr>
-</tbody>
-</table>
+![](PNG2_IDAT.png)
 
 PNG3:
 
-<table style="text-align: left; width: 400px;" border="1"
-cellpadding="2" cellspacing="2">
-<tbody>
-<tr>
-<td style="vertical-align: top; width: 100px;">PNG signature<br>
-</td>
-<td style="vertical-align: top; width: 100px;">IHDR<br>
-</td>
-<td style="vertical-align: top; width: 100px; background-color: rgb( 255, 255,153);">IDAT<br>
-</td>
-<td style="vertical-align: top; width: 100px;">IEND<br>
-</td>
-</tr>
-</tbody>
-</table>
-
+![](PNG3_IDAT.png)
 
 
 APNG:
 
-<table style="text-align: left; width: 400px;" border="1"
-cellpadding="2" cellspacing="2">
-<tbody>
-<tr>
-<td style="vertical-align: top; width: 100px;">PNG signature<br>
-</td>
-<td style="vertical-align: top; width: 100px;">IHDR<br>
-</td>
-<td style="vertical-align: top; width: 100px;">acTL<br>
-</td>
-<td style="vertical-align: top; width: 100px;">fcTL<br>
-</td>
-<td
-style="vertical-align: top; width: 100px; background-color: rgb(153, 255, 255);">IDAT<br>
-</td>
-<td style="vertical-align: top; width: 100px;">fcTL<br>
-</td>
-<td
-style="vertical-align: top; width: 100px; background-color: rgb(255, 153, 255);">fdAT<br>
-</td>
-<td style="vertical-align: top; width: 100px;">fctl<br>
-</td>
-<td
-style="vertical-align: top; width: 100px; background-color: rgb(255, 255, 153);">fdAT<br>
-</td>
-<td style="vertical-align: top; width: 100px;">IEND<br>
-</td>
-</tr>
-</tbody>
-</table>
+![](APNG_IDAT.png)
 
 The IDAT (Image Data) chunk of the APNG is the 'original' IDAT chunk of the first image (PNG1).
 
@@ -198,5 +126,29 @@ Now to the results in bytes. Please note, these simple images could be lossless 
 
 The second image was shrinked, but still there are a lot of pixel that do not change. These can be set to transparent. The idea is: While a series of different pixel is hard to compress, setting them to the same 'transparent pixel' should give the compressor a better chance to perform better.
 
-...to be continued
+Doing so with the example above (the orange 1/2 on blue background) will slightly increase the filesize. This example is just too simple. There are just two colours, so introducing a third transparent colour increases the complexity of that image. This must not be forgotton, but for the moment i use another animation which shows that transparent pixel can drastically reduce the filesize.
+
+![](Parrot_24bit_trans.png)
+
+| COMMENT                               | File size | IMAGE                            |
+| ------------------------------------- | --------- | -------------------------------- |
+| Image 1, the first image of the APNG  | 161907    | ![](Parrot1_24bit_original.png)  |
+| Image 2, original                     | 153674    | ![](Parrot2_24bit_original.png)  |
+| Image 2, optimized.                   | 14883     | ![](Parrot2_24bit_optimized.png) |
+| Image 3, original                     | 157016    | ![](Parrot3_24bit_original.png)  |
+| Image 3, optimized                    | 15154     | ![](Parrot3_24bit_optimized.png) |
+| APNG without transparent optimization | 437081    |                                  |
+| APNG with transparent optimization    | 179168    |                                  |
+
+
+
+##### APNG-builder step 5 (v0.3-SNAPSHOT):
+
+If the number of colours of all images does not exeed 255, the encoder converts them to a 255-colour-palette format. Then, a pixel is an 1-byte-palette-offset instead instead of a 3-byte-RGB value.
+
+The maximum palette size is 256, but again one colour is used as full transparent pixel.
+
+This means, if the animation uses 256 colours, the images wont be converted.
+
+In that case, the encoder should decide if truecolour with transparency or 256-colour-palette without transparency results in the smallest filesize. <u>This is not implemented yet.</u>
 
