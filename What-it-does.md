@@ -196,3 +196,25 @@ The following table shows the impact on both filesize and image quality. But, it
 | 3 (9) bit  |    38481  | ![](Parrot_3bit.png)         |
 | 2 (6) bit  |    22398  | ![](Parrot_2bit.png)         |
 | 1 (3) bit  |    10871  | ![](Parrot_1bit.png)         |
+
+
+
+
+
+#### APNG-builder step 8 (v0.6-SNAPSHOT):
+
+Added colour quantizer, another way to lossy reduce filesize:
+
+- Reduce number of colours, without using a 256 colours palette, i.e. to 1000 colours
+
+- Reduce number of colours to 255, to fit in a palette.
+
+Better results than bit depth reduction, sometimes both in combination show the best results.
+
+No dithering yet.
+
+No example images yet. There are some ideas how to improve the colour quantizer which i want to implement first.
+
+If both bit depth reduction and colour quantizer are enabled, bit depth reduction is performed first.
+
+Future tests will show it that makes sense...

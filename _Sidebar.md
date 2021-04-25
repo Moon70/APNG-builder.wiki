@@ -4,4 +4,7 @@
 
 [[How to use|How-to-use]]
 
-* [[Bit depth reduction|Usage_BitDepthReduction]]
+* [[Bit depth reduction|Usage-Bit-Depth-Reduction]]
+
+* [[Colour reduction|Usage-Colour-Reduction]]
+
