@@ -172,3 +172,27 @@ remains uncompressed, while
 
 gets compressed.
 
+
+
+#### APNG-builder step 7 (v0.5-SNAPSHOT):
+
+Bit depth reduction.
+
+Default bit depth is 8 bit for each colour component red/green/blue, which is 24 bit truecolour.
+
+When reducing the bit depth, i.e. to 7, the encoder ignores the least significant bit of each colour component, resulting in a 21 bit image. This reduces the filesize, <u>but is no longer lossless</u>.
+
+If the builder is set to reduce bit depth, but the encoder is able to lossless convert to palette-format, bit depth reduction will be ignored.
+
+The following table shows the impact on both filesize and image quality. But, it always depends on the images, so this is just  to give an idea.
+
+| BIT DEPTH  | File size | IMAGE                        |
+| ---------- | --------- | ---------------------------- |
+| 8 (24) bit |   179168  | ![](Parrot_24bit_trans.png)  |
+| 7 (21) bit |   154814  | ![](Parrot_7bit.png)         |
+| 6 (18) bit |   123880  | ![](Parrot_6bit.png)         |
+| 5 (15) bit |    97447  | ![](Parrot_5bit.png)         |
+| 4 (12) bit |    73965  | ![](Parrot_4bit.png)         |
+| 3 (9) bit  |    38481  | ![](Parrot_3bit.png)         |
+| 2 (6) bit  |    22398  | ![](Parrot_2bit.png)         |
+| 1 (3) bit  |    10871  | ![](Parrot_1bit.png)         |

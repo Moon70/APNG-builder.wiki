@@ -1,5 +1,7 @@
 [[Home|Home]]
 
+[[What it does|What-it-does]]
+
 [[How to use|How-to-use]]
 
-[[What it does|What-it-does]]
+* [[Bit depth reduction|Usage_BitDepthReduction]]
