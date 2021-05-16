@@ -1,6 +1,8 @@
 Default bit depth is 8 bit for each colour component (red/green/blue), which is 24 bit truecolour.
 
-Reducing the bit decreases both filesize and image quality, <u>and is no longer a lossless transformation</u>.
+Reducing the bit depth decreases both filesize and image quality.
+
+**This is a lossy transformation.**
 
 <u>Examples:</u>
 
