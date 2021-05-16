@@ -64,13 +64,13 @@ The ApngBuilder class offers some options to change it´s behavior:
 
 [Bit Depth Reduction](https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Bit-Depth-Reduction)
 
-[Colour Reduction](https://github.com/Moon70/APNG-builder/wiki/https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Colour-Reduction)
+[Colour Reduction](https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Colour-Reduction)
 
-[Image Data Chunk Size](https://github.com/Moon70/APNG-builder/wiki/https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Image-Data-Chunk-Size)
+[Image Data Chunk Size](https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Image-Data-Chunk-Size)
 
-[Enable PNG Encoder](https://github.com/Moon70/APNG-builder/wiki/https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Enable-PNG-Encoder)
+[Enable PNG Encoder](https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Enable-PNG-Encoder)
 
-[Enable PNG re-encoding](https://github.com/Moon70/APNG-builder/wiki/https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Enable-PNG-ReEncoding)
+[Enable PNG re-encoding](https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Enable-PNG-ReEncoding)
 
-[Minimum number of transparent pixel](https://github.com/Moon70/APNG-builder/wiki/https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Minimum-Number-Of-Transparent-Pixel)
+[Minimum number of transparent pixel](https://github.com/Moon70/APNG-builder/wiki/BuilderOption-Minimum-Number-Of-Transparent-Pixel)
 
